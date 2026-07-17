@@ -41,7 +41,9 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   line-height: 1.3;
 }
 
@@ -96,3 +98,91 @@ button {
    Feel free to add additional styles beyond these
    requirements to make your app look great!
    ============================================= */
+
+/* =============================================
+                       Header
+   ============================================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+search-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#search-form input,
+#search-form button {
+  padding: 0.5rem;
+}
+
+/* =============================================
+                    Main layout
+   ============================================= */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+/* =============================================
+                    Filter buttons
+   ============================================= */
+.filter-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.filter-btn.active {
+  background-color: var(--color-active);
+  color: white;
+}
+
+/* =============================================
+            Recipe grid: Mobile default
+   ============================================= */
+#recipes-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  list-style: none;
+}
+
+#recipes-list li {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background-color: var(--color-surface);
+}
+
+/* =============================================
+            Recipe grid: Tablet/Desktop
+   ============================================= */
+@media (min-width: 768px) {
+  main {
+    flex-direction: row;
+  }
+
+  aside {
+    flex: 0 0 200px;
+  }
+
+  #recipes-section {
+    flex: 1;
+  }
+
+  #recipes-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
