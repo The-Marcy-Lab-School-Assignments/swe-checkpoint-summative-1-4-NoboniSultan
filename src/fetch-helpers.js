@@ -20,6 +20,16 @@
 // On failure, data should be null and error should be a message string.
 export const getAllRecipes = async () => {
   // TODO 1
+  try {
+    const response = await fetch('https://dummyjson.com/recipes?limit=30');
+    if (!response.ok) {
+      throw new Error(`Failed to fetch recipes: ${response.status}`);
+    }
+    const result = await response.json();
+    return { data: result.recipes, error: null };
+  } catch (error) {
+    return { data: null, error: error.message };
+  }
 };
 
 // searchRecipes(query) — fetches recipes matching the search query.
@@ -27,4 +37,14 @@ export const getAllRecipes = async () => {
 // On failure, data should be null and error should be a message string.
 export const searchRecipes = async (query) => {
   // TODO 2
+  try {
+    const response = await fetch(`https://dummyjson.com/recipes/search?q=${query}`);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch search recipes: ${response.status}`);
+    }
+    const result = await response.json();
+    return { data: result.recipes, error: null };
+  } catch (error) {
+    return { data: null, error: error.message };
+  }
 };
